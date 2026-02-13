@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+
+<style>
+body {
+margin: 0;
+height: 100vh;
+background: linear-gradient(to bottom, #ffccd5, #ffc2d1);
+display: flex;
+justify-content: center;
+align-items: center;
+font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.iphone {
+width: 340px;
+height: 680px;
+background: #fff;
+border-radius: 50px;
+box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+position: relative;
+overflow: hidden;
+}
+
+/* Status bar */
+.status-bar {
+position: absolute;
+top: 15px;
+width: 100%;
+text-align: center;
+font-size: 14px;
+font-weight: 500;
+}
+
+/* Dynamic island */
+.island {
+position: absolute;
+top: 10px;
+left: 50%;
+transform: translateX(-50%);
+width: 120px;
+height: 30px;
+background: black;
+border-radius: 20px;
+}
+
+/* Content */
+.content {
+margin-top: 80px;
+padding: 20px;
+text-align: center;
+}
+
+img {
+width: 100%;
+border-radius: 25px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h2 {
+margin-top: 20px;
+}
+
+.buttons {
+margin-top: 20px;
+}
+
+button {
+padding: 12px 22px;
+font-size: 18px;
+border-radius: 14px;
+border: none;
+cursor: pointer;
+margin: 6px;
+transition: 0.3s ease;
+}
+
+#yesBtn {
+background: #ff2d55;
+color: white;
+}
+
+.noBtn {
+background: #e5e5ea;
+}
+
+/* Home indicator */
+.home-indicator {
+position: absolute;
+bottom: 8px;
+left: 50%;
+transform: translateX(-50%);
+width: 120px;
+height: 5px;
+background: black;
+border-radius: 5px;
+}
+
+.finalMessage {
+font-size: 22px;
+font-weight: bold;
+margin-top: 30px;
+color: #ff2d55;
+animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+from { transform: scale(0.7); opacity: 0; }
+to { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="iphone">
+
+<div class="status-bar">9:41</div>
+<div class="island"></div>
+
+<div class="content">
+<img src="https://i.imgur.com/4AiXzf8.jpeg" alt="Minion with heart">
+<h2>Will you be my valentine? ❤️</h2>
+
+<div class="buttons" id="buttonContainer">
+<button id="yesBtn">Yes</button>
+<button class="noBtn">No</button>
+</div>
+
+<div id="message"></div>
+</div>
+
+<div class="home-indicator"></div>
+</div>
+
+<!-- Muzika -->
+<audio id="bgMusic" autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+let yesBtn = document.getElementById("yesBtn");
+let container = document.getElementById("buttonContainer");
+let message = document.getElementById("message");
+let music = document.getElementById("bgMusic");
+
+let size = 18;
+let clicks = 0;
+
+/* iOS autoplay fix */
+document.body.addEventListener("click", () => {
+music.play().catch(()=>{});
+}, { once: true });
+
+yesBtn.addEventListener("click", () => {
+clicks++;
+size += 15;
+yesBtn.style.fontSize = size + "px";
+yesBtn.style.transform = "scale(" + (1 + clicks*0.1) + ")";
+
+if(clicks > 4){
+container.style.display = "none";
+message.innerHTML =
+`<div class="finalMessage">
+I knew you would say yes from the beginning<br>
+no matter what you pressed ❤️
+</div>`;
+}
+});
+
+container.addEventListener("click", (e) => {
+if(e.target.classList.contains("noBtn")){
+let newYes = document.createElement("button");
+newYes.innerText = "Yes";
+newYes.style.background = "#ff2d55";
+newYes.style.color = "white";
+newYes.style.borderRadius = "14px";
+newYes.style.padding = "12px 22px";
+newYes.onclick = () => yesBtn.click();
+container.appendChild(newYes);
+}
+});
+</script>
+
+</body>
+</html>
